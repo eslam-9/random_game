@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:random_game/core/routing/app_route.dart';
+import 'package:random_game/core/theaming/app_theming.dart';
+import 'package:random_game/screens/players_number_screen.dart';
 
 void main() {
   runApp(const MainApp());
@@ -9,12 +12,10 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(
-        body: Center(
-          child: Text('Hello World!'),
-        ),
-      ),
+    return MaterialApp(
+      theme: AppTheme.darkTheme,
+      onGenerateRoute: AppRoute.generateRoute,
+      initialRoute: PlayersNumberScreen.name,
     );
   }
 }
